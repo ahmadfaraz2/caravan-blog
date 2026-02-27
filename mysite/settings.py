@@ -138,49 +138,17 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 # TinyMCE Configurations
 TINYMCE_JS_URL = 'tinymce/js/tinymce/tinymce.min.js'
 
-# TINYMCE_DEFAULT_CONFIG = {
-#     'height': 400,
-#     'menubar': True,
-#     'plugins': [
-#         'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
-#         'searchreplace', 'visualblocks', 'code', 'fullscreen',
-#         'insertdatetime', 'media', 'table', 'help', 'wordcount',
-#     ],
-#     'toolbar': (
-#         'undo redo | formatselect | '
-#         'bold italic underline | '
-#         'alignleft aligncenter alignright | '
-#         'bullist numlist outdent indent | image | code'
-#     ),
-#     'branding': False,
-#     'promotion': False,
-#     'license_key': 'gpl',
-#     'images_upload_url': '/upload-image/',
-#     'automatic_uploads': True,
-#     'image_dimensions': False,
-#     'relative_urls': False,
-#     'remove_script_host': False,
-#     'style_formats': [
-#         {'title': 'Heading 1', 'block': 'h1', 'classes': 'text-4xl font-bold mt-8 mb-6'},
-#         {'title': 'Heading 2', 'block': 'h2', 'classes': 'text-3xl font-semibold mt-6 mb-4'},
-#         {'title': 'Heading 3', 'block': 'h3', 'classes': 'text-2xl font-semibold mt-5 mb-3'},
-#         {'title': 'Heading 4', 'block': 'h4', 'classes': 'text-xl font-semibold mt-4 mb-2'},
-#         {'title': 'Heading 5', 'block': 'h5', 'classes': 'text-lg font-medium mt-3 mb-1'},
-#         {'title': 'Heading 6', 'block': 'h6', 'classes': 'text-base font-medium mt-2 mb-1'},
-#         {'title': 'Blockquote', 'block': 'blockquote', 'classes': 'border-l-4 border-gray-300 pl-4 italic text-gray-700 my-4'},
-#         {'title': 'Code', 'block': 'pre', 'classes': 'bg-gray-100 p-2 rounded text-sm font-mono'},
-#         {'title': 'Table', 'block': 'table', 'classes': 'table-auto border-collapse border border-gray-300 w-full mb-6'},
-#     ],
-# }
-
 TINYMCE_DEFAULT_CONFIG = {
     'height': 400,
     'menubar': True,
+    'branding': False,
+    'promotion': False,
+    'license_key': 'gpl',
     'plugins': [
         'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
         'searchreplace', 'visualblocks', 'code', 'fullscreen',
         'insertdatetime', 'media', 'table', 'help', 'wordcount',
-        'codesample'                     # <-- the new plugin
+        'codesample',               # <-- important
     ],
     'toolbar': (
         'undo redo | formatselect | '
@@ -189,23 +157,25 @@ TINYMCE_DEFAULT_CONFIG = {
         'bullist numlist outdent indent | image | code | codesample '
     ),
     'codesample_dialog_height': "300",
-    'branding': False,
-    'promotion': False,
-    'license_key': 'gpl',
+    'codesample_languages': [
+        {'text': 'HTML',      'value': 'markup'},
+        {'text': 'CSS',       'value': 'css'},
+        {'text': 'JavaScript','value': 'javascript'},
+        {'text': 'Python',    'value': 'python'},
+        {'text': 'Bash',      'value': 'bash'},
+    ],
     'images_upload_url': '/upload-image/',
     'automatic_uploads': True,
     'image_dimensions': False,
     'relative_urls': False,
     'remove_script_host': False,
-    'style_formats': [
-        {'title': 'Heading 1', 'block': 'h1', 'classes': 'text-4xl font-bold mt-8 mb-6'},
-        {'title': 'Heading 2', 'block': 'h2', 'classes': 'text-3xl font-semibold mt-6 mb-4'},
-        {'title': 'Heading 3', 'block': 'h3', 'classes': 'text-2xl font-semibold mt-5 mb-3'},
-        {'title': 'Heading 4', 'block': 'h4', 'classes': 'text-xl font-semibold mt-4 mb-2'},
-        {'title': 'Heading 5', 'block': 'h5', 'classes': 'text-lg font-medium mt-3 mb-1'},
-        {'title': 'Heading 6', 'block': 'h6', 'classes': 'text-base font-medium mt-2 mb-1'},
-        {'title': 'Blockquote', 'block': 'blockquote', 'classes': 'border-l-4 border-gray-300 pl-4 italic text-gray-700 my-4'},
-        {'title': 'Code', 'block': 'pre', 'classes': 'bg-gray-100 p-2 rounded text-sm font-mono'},
-        {'title': 'Table', 'block': 'table', 'classes': 'table-auto border-collapse border border-gray-300 w-full mb-6'},
+    # (optional) load Tailwind & Prism inside the TinyMCE iframe so the editor preview matches the final page
+    'content_css': [
+        "https://cdn.tailwindcss.com",
+        "https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css",
     ],
+    'content_style': """
+        body { font-family: Inter, system-ui, sans-serif; line-height: 1.6; }
+    """,
+    # keep your existing style_formats (Tailwind classes) unchanged
 }
