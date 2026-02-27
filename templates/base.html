@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}My Blog{% endblock %}</title>
+
+    {% load static %}
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Prism CSS (theme: tomorrow – dark, modern) -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
+        integrity="sha512-2bZK6Gk0g8gGzG2KpZlVQ7fR6G9sGgWcJxW7V5J6bXnY9z+Q6w2e8U6cT4BfZKzR1Xh6gK8V1f4N6bYb6Vg=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    />
+
+    <!-- Prism JS (core + language packs) -->
+    <script
+        src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"
+        integrity="sha512-9cKZpXbZ1t8K5eX2b1ZkV4xV0RjK6N0A7c2G9p6tW5Y8Z+LkWQ6V9f5e3tU8vR5n6Z6e5G4ZK2e6x1n1g=="
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    ></script>
+
+    <!-- Optional: include language packs you care about (e.g., python, javascript) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+            <a href="/" class="text-xl font-semibold text-gray-800 hover:text-gray-600">My Blog</a>
+            <nav class="space-x-4">
+                <a href="{% url 'post_create' %}" class="text-gray-600 hover:text-gray-800 font-medium">New Post</a>
+                <a href="{% url 'post_list' %}" class="text-gray-600 hover:text-gray-800 font-medium">All Posts</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 text-center text-sm text-gray-500">
+            © {{ now|date:"Y" }} My Blog. All rights reserved.
+        </div>
+    </footer>
+
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

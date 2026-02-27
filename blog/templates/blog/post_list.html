@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}All Posts – My Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <h1 class="text-3xl font-bold mb-6 text-center">📚 All Posts</h1>
+
+    {% if posts %}
+        <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {% for post in posts %}
+                <li class="bg-white rounded-lg shadow hover:shadow-md transition-shadow">
+                    <a href="{% url 'post_detail' post.pk %}" class="block p-4 h-full flex flex-col">
+                        <h2 class="text-xl font-semibold mb-2 text-gray-800 line-clamp-2">
+                            {{ post.title }}
+                        </h2>
+                        <p class="text-sm text-gray-500 mb-4">
+                            {{ post.created_at|date:"M d, Y" }}
+                        </p>
+                        <div class="mt-auto text-right">
+                            <span class="inline-block bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded-full">
+                                Read →
+                            </span>
+                        </div>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-center text-gray-600">No posts have been published yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

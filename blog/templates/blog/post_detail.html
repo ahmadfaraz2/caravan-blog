@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ post.title }} – My Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <article class="bg-white rounded-lg shadow p-6">
+        <header class="mb-6">
+            <h1 class="text-4xl font-bold mb-2">{{ post.title }}</h1>
+            <p class="text-sm text-gray-500">
+                Published on {{ post.created_at|date:"F j, Y, g:i a" }}
+            </p>
+        </header>
+
+        <section class="prose prose-lg max-w-none">
+            {{ post.content|safe }}
+        </section>
+
+        <footer class="mt-8 text-right">
+            <a href="{% url 'post_list' %}"
+               class="inline-block bg-gray-200 hover:bg-gray-300 text-gray-800 text-sm px-4 py-2 rounded">
+                ← Back to all posts
+            </a>
+        </footer>
+    </article>
+</div>
+{% endblock %}
