@@ -1,35 +1,46 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Create Post – My Blog{% endblock %}
+{% block title %}
+    {% if is_edit %}Edit{% else %}Create{% endif %} Post – My Blog
+{% endblock %}
 
 {% block content %}
-<div class="bg-white rounded-lg shadow p-6 max-w-3xl mx-auto">
-    <h1 class="text-2xl font-bold mb-4">New Blog Post</h1>
+<div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-2xl font-bold mb-4">
+            {% if is_edit %}Edit{% else %}Create{% endif %} Post
+        </h1>
 
-    <form method="post" class="space-y-4">
-        {% csrf_token %}
-        {{ form.media }}
-        {{ form.non_field_errors }}
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            {{ form.media }}
+            {{ form.non_field_errors }}
 
-        <div>
-            {{ form.title.label_tag }}
-            {{ form.title }}
-            {{ form.title.errors }}
-        </div>
+            <div>
+                {{ form.title.label_tag }}
+                {{ form.title }}
+                {{ form.title.errors }}
+            </div>
 
-        <div>
-            {{ form.content.label_tag }}
-            {{ form.content }}
-            {{ form.content.errors }}
-        </div>
+            <div>
+                {{ form.content.label_tag }}
+                {{ form.content }}
+                {{ form.content.errors }}
+            </div>
 
-        <div class="flex justify-end">
-            <button type="submit"
-                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
-                Publish
-            </button>
-        </div>
-    </form>
+            <div class="flex justify-end space-x-2">
+                <a href="{% url 'post_list' %}"
+                   class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded">
+                    {% if is_edit %}Save changes{% else %}Publish{% endif %}
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 {% endblock %}

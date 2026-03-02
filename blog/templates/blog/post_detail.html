@@ -13,12 +13,21 @@
             </p>
         </header>
 
-        <!-- Tailwind’s `prose` gives nice typography for normal text.
-             The injected CSS from `base.html` restores Prism’s background
-             for <pre> elements. -->
         <section class="prose prose-lg max-w-none">
             {{ post.content|safe }}
         </section>
+
+        <!-- NEW: Edit / Delete buttons -->
+        <div class="mt-6 flex space-x-4">
+            <a href="{% url 'post_edit' post.pk %}"
+               class="bg-yellow-500 hover:bg-yellow-600 text-white font-medium py-2 px-4 rounded">
+                ✏️ Edit
+            </a>
+            <a href="{% url 'post_delete' post.pk %}"
+               class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded">
+                🗑️ Delete
+            </a>
+        </div>
 
         <footer class="mt-8 text-right">
             <a href="{% url 'post_list' %}"
@@ -32,7 +41,6 @@
 
 {% block extra_js %}
 <script>
-    // Ensure Prism runs after the DOM is ready.
     document.addEventListener('DOMContentLoaded', function () {
         Prism.highlightAll();
     });

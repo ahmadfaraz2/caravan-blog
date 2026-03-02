@@ -5,10 +5,10 @@
     <meta charset="UTF-8">
     <title>{% block title %}My Blog{% endblock %}</title>
 
-    <!-- 1️⃣ Tailwind (your existing CDN) -->
+    <!-- 1️⃣ Tailwind – your existing CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- 2️⃣ Prism CSS – dark “tomorrow” theme (load AFTER Tailwind) -->
+    <!-- 2️⃣ Prism CSS – dark “tomorrow” theme (must be AFTER Tailwind) -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
@@ -17,26 +17,67 @@
         referrerpolicy="no-referrer"
     />
 
-    <!-- 3️⃣ Prism core + language packs you need -->
+    <!-- 3️⃣ Prism core + language packs you need (Python in this demo) -->
     <script
         src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"
         integrity="sha512-9cKZpXbZ1t8K5eX2b1ZkV4xV0RjK6N0A7c2G9p6tW5Y8Z+LkWQ6V9f5e3tU8vR5n6Z6e5G4ZK2e6x1n1g=="
         crossorigin="anonymous"
         referrerpolicy="no-referrer"
     ></script>
-    <!-- Add any additional languages you need -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
 
-    <!-- 4️⃣ Tiny CSS to restore Prism’s background/padding that Tailwind’s `prose` clears -->
+    <!-- 4️⃣ Tiny CSS that forces a dark background/padding for <pre> (Tailwind's `prose` clears it) -->
     <style>
+        /* Dark background for code blocks */
+        pre[class*="language-"],
         pre {
-            background: #2d2d2d !important;   /* Prism “tomorrow” background */
+            background: #2d2d2d !important;   /* Prism "tomorrow" background */
             padding: 1rem !important;
             border-radius: .5rem !important;
             overflow-x: auto !important;
         }
+
+        /* Default light text color so code is visible on dark background */
+        pre code,
+        pre[class*="language-"] code {
+            color: #ccc !important;
+            background: transparent !important;
+            text-shadow: none !important;
+            font-size: 0.9rem;
+        }
+
+        /* Let Prism token colors override the default light color */
+        pre code .token {
+            color: unset;
+        }
+
+        /* Prevent Tailwind prose from overriding Prism styles */
+        .prose pre {
+            color: #ccc;
+            background: #2d2d2d !important;
+        }
+        .prose pre code {
+            color: #ccc !important;
+            background: transparent !important;
+        }
+        .prose code::before,
+        .prose code::after {
+            content: none !important;   /* Remove prose backtick decorations */
+        }
+
+        /* Inline code (not inside <pre>) – keep readable on light bg */
+        :not(pre) > code {
+            background: #f3f4f6 !important;
+            color: #e53e3e !important;
+            padding: 0.15rem 0.35rem;
+            border-radius: 0.25rem;
+            font-size: 0.875em;
+        }
+
         code {
             font-family: ui-monospace, Menlo, Monaco, Consolas,
                          "Liberation Mono", "Courier New", monospace;
@@ -48,7 +89,7 @@
 
 <body class="bg-gray-50 text-gray-900 font-sans min-h-screen flex flex-col">
 
-    <!-- Header (optional – you can keep or delete) -->
+    <!-- Header (optional) -->
     <header class="bg-white shadow-sm py-4">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
             <a href="/" class="text-xl font-semibold text-gray-800 hover:text-gray-600">My Blog</a>

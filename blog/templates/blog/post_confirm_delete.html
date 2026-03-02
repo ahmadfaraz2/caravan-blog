@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete Post – My Blog{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div class="bg-white rounded-lg shadow p-6">
+        <h1 class="text-2xl font-bold mb-4 text-red-600">Delete Post</h1>
+
+        <p class="mb-6">
+            Are you sure you want to <strong>permanently delete</strong> the post
+            <span class="font-medium text-gray-800">"{{ post.title }}"</span>?
+        </p>
+
+        <form method="post" class="flex justify-end space-x-2">
+            {% csrf_token %}
+
+            <a href="{% url 'post_detail' post.pk %}"
+               class="bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded">
+                Delete
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

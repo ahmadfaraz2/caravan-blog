@@ -18,10 +18,16 @@
                         <p class="text-sm text-gray-500 mb-4">
                             {{ post.created_at|date:"M d, Y" }}
                         </p>
-                        <div class="mt-auto text-right">
-                            <span class="inline-block bg-gray-200 text-gray-800 text-xs px-2 py-1 rounded-full">
-                                Read →
-                            </span>
+
+                        <div class="mt-auto flex space-x-2">
+                            <a href="{% url 'post_edit' post.pk %}"
+                               class="bg-yellow-500 hover:bg-yellow-600 text-white text-xs px-2 py-1 rounded">
+                                Edit
+                            </a>
+                            <a href="{% url 'post_delete' post.pk %}"
+                               class="bg-red-600 hover:bg-red-700 text-white text-xs px-2 py-1 rounded">
+                                Delete
+                            </a>
                         </div>
                     </a>
                 </li>
