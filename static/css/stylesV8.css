@@ -1,0 +1,39 @@
+/* ── True Ink Background ── */
+pre[class*="language-"],
+pre {
+    background: #121212 !important; 
+    padding: 1.1rem !important;
+    border-radius: 0.4rem !important;
+    border: 1px solid #282828;
+    overflow-x: auto !important;
+}
+
+pre code,
+pre[class*="language-"] code {
+    color: #e0e0e0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Fira Code', monospace;
+}
+
+/* ── Inline Code: Ember Glow ── */
+:not(pre) > code {
+    background: #fff5f5 !important;
+    color: #c53030 !important;
+    padding: 0.15rem 0.35rem;
+    border-radius: 0.25rem;
+    font-weight: 600;
+}
+
+/* ── Copy Button: Industrial ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: #1a1a1a;
+    color: #888;
+    border: 1px solid #333;
+    filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    color: #ff4d4d;
+    border-color: #ff4d4d;
+}

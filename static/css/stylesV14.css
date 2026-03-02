@@ -1,0 +1,76 @@
+/* It is also good design but need improvements */
+
+/* ── Data Stream Base ── */
+pre[class*="language-"],
+pre {
+    background: #0a0a0b !important;
+    padding: 2.5rem 1.25rem 1.25rem 1.25rem !important; /* Extra top padding for the label */
+    border-radius: 4px !important;
+    border: 1px solid #1f1f23;
+    overflow-x: auto !important;
+    position: relative;
+    /* Subtle scanline overlay */
+    background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                      linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+    background-size: 100% 4px, 3px 100%;
+}
+
+/* Language Indicator (Uses the class attribute to display) */
+pre[class*="language-"]::before {
+    content: attr(data-language); /* Use data-language="JS" in your HTML or let JS populate it */
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 0.25rem 0.75rem;
+    background: #1f1f23;
+    color: #71717a;
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-bottom-right-radius: 4px;
+}
+
+/* Typography with HD Smoothing */
+pre code,
+pre[class*="language-"] code {
+    color: #d4d4d8;
+    background: transparent !important;
+    text-shadow: none !important;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: "JetBrains Mono", "Cascadia Code", monospace;
+}
+
+/* ── Inline Code ── */
+:not(pre) > code {
+    background: #18181b !important;
+    color: #2dd4bf !important; /* Teal accent for tech feel */
+    padding: 0.2rem 0.4rem;
+    border: 1px solid #2d2d30;
+    border-radius: 3px;
+}
+
+/* ── Copy Button: Tactical ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: #1f1f23;
+    color: #a1a1aa;
+    border: 1px solid #2d2d30;
+    border-radius: 2px;
+    padding: 0.3rem 0.6rem;
+    font-size: 10px;
+    font-weight: 600;
+    transition: all 0.1s ease;
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    color: #2dd4bf;
+    border-color: #2dd4bf;
+    background: rgba(45, 212, 191, 0.05);
+}
+
+/* ── Minimalist Scrollbar ── */
+pre::-webkit-scrollbar { height: 3px; }
+pre::-webkit-scrollbar-thumb { background: #2d2d30; }

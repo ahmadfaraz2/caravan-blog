@@ -1,0 +1,43 @@
+/* It is good design also */
+    pre[class*="language-"],
+    pre {
+        background: #0f172a !important; 
+        padding: 1.25rem !important;
+        border-radius: 0.5rem !important;
+        border: 1px solid #1e293b;
+        border-left: 4px solid #38bdf8; /* Cyan neon strip */
+        box-shadow: 0 4px 20px -5px rgba(56, 189, 248, 0.2);
+        overflow-x: auto !important;
+    }
+
+    pre code,
+    pre[class*="language-"] code {
+        color: #f1f5f9;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-size: 0.9rem;
+        line-height: 1.6;
+    }
+
+    /* ── Glow Inline Code ── */
+    :not(pre) > code {
+        background: rgba(56, 189, 248, 0.1) !important;
+        color: #38bdf8 !important;
+        padding: 0.2rem 0.4rem;
+        border-radius: 0.25rem;
+    }
+
+    /* ── Neon Button ── */
+    div.code-toolbar > .toolbar .toolbar-item button {
+        background: #1e293b;
+        color: #38bdf8;
+        border: 1px solid #38bdf8;
+        font-weight: 600;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+    }
+    div.code-toolbar > .toolbar .toolbar-item button:hover {
+        background: #38bdf8;
+        color: #0f172a;
+        box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }

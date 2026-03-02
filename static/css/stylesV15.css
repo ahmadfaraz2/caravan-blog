@@ -1,0 +1,29 @@
+/* ── Glass Console ── */
+pre[class*="language-"],
+pre {
+    background: rgba(10, 10, 10, 0.8) !important;
+    backdrop-filter: blur(12px); /* Frosty glass effect */
+    -webkit-backdrop-filter: blur(12px);
+    padding: 1.25rem !important;
+    border-radius: 10px !important;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    overflow-x: auto !important;
+}
+
+pre code {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Copy Button: Floating Glass ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    border-radius: 6px;
+    padding: 4px 10px;
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}

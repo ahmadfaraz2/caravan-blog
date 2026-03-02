@@ -1,0 +1,43 @@
+/* ── Solarized Base ── */
+pre[class*="language-"],
+pre {
+    background: #002b36 !important; 
+    padding: 1.25rem !important;
+    border-radius: 8px !important;
+    border: 1px solid #073642;
+    overflow-x: auto !important;
+}
+
+/* HD Text Smoothing */
+pre code,
+pre[class*="language-"] code {
+    color: #839496;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: 'Source Code Pro', monospace;
+    line-height: 1.5;
+}
+
+/* ── Inline Code: Solarized Light ── */
+:not(pre) > code {
+    background: #eee8d5 !important;
+    color: #b58900 !important;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+}
+
+/* ── Copy Button: Solarized Accent ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: #073642;
+    color: #268bd2;
+    border: 1px solid #586e75;
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    background: #268bd2;
+    color: #fdf6e3;
+}
+
+/* Custom Scrollbar */
+pre::-webkit-scrollbar { height: 8px; }
+pre::-webkit-scrollbar-thumb { background: #073642; border-radius: 10px; }

@@ -1,0 +1,84 @@
+/* ── Engineered Slate Base ── */
+pre[class*="language-"],
+pre {
+    background: #000000 !important; /* Pure black for maximum tech contrast */
+    padding: 1.5rem !important;
+    border-radius: 4px !important; /* Sharp, precise corners */
+    border: 1px solid #222;
+    overflow-x: auto !important;
+    position: relative;
+}
+
+/* Typography with HD Smoothing & Monospace Precision */
+pre code,
+pre[class*="language-"] code {
+    color: #a1a1aa; /* Muted gray for less eye strain */
+    background: transparent !important;
+    text-shadow: none !important;
+    font-size: 0.875rem;
+    line-height: 1.7;
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Prevent Tailwind prose overrides ── */
+.prose pre, 
+.prose pre code {
+    color: #a1a1aa;
+    background: #000000 !important;
+}
+
+/* ── Inline Code: High-Tech Badge ── */
+:not(pre) > code {
+    background: #18181b !important;
+    color: #fafafa !important;
+    padding: 0.2rem 0.4rem;
+    border: 1px solid #27272a;
+    border-radius: 2px;
+    font-size: 0.85em;
+}
+
+/* ── Copy Button: Low-Profile Tech ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: #18181b;
+    color: #71717a;
+    border: 1px solid #27272a;
+    border-radius: 2px;
+    text-transform: uppercase;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    transition: all 0.15s ease-in-out;
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    background: #fafafa;
+    color: #000;
+    border-color: #fafafa;
+}
+
+/* "Copied!" feedback state */
+div.code-toolbar > .toolbar .toolbar-item span {
+    background: #22c55e;
+    border-color: #22c55e;
+    color: #fff;
+    font-size: 10px;
+    text-transform: uppercase;
+    border-radius: 2px;
+}
+
+/* ── Minimalist Scrollbar ── */
+pre::-webkit-scrollbar {
+    height: 4px;
+}
+pre::-webkit-scrollbar-track {
+    background: #000;
+}
+pre::-webkit-scrollbar-thumb {
+    background: #333;
+    border-radius: 0px;
+}
+pre::-webkit-scrollbar-thumb:hover {
+    background: #444;
+}

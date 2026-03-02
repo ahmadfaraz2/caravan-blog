@@ -1,0 +1,40 @@
+/* ── Matte Graphite ── */
+pre[class*="language-"],
+pre {
+    background: #2d3436 !important; 
+    padding: 1.5rem !important;
+    border-radius: 12px !important;
+    box-shadow: 10px 10px 20px #252a2b, -5px -5px 15px #353e41; /* Soft depth */
+    overflow-x: auto !important;
+}
+
+pre code,
+pre[class*="language-"] code {
+    color: #dfe6e9;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.02em;
+}
+
+/* ── Inline Code: Minimalist Gray ── */
+:not(pre) > code {
+    background: #f1f2f6 !important;
+    color: #2d3436 !important;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+/* ── Copy Button: Rounded Floating ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: #636e72;
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 0.3rem 0.8rem;
+    font-weight: bold;
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    background: #b2bec3;
+    color: #2d3436;
+}

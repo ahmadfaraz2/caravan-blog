@@ -1,0 +1,41 @@
+/* ── Gradient Border Effect ── */
+pre[class*="language-"],
+pre {
+    background: linear-gradient(#111, #111) padding-box,
+                linear-gradient(to right, #444, #222) border-box !important;
+    border: 1px solid transparent !important;
+    padding: 1.5rem !important;
+    border-radius: 12px !important;
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+    overflow-x: auto !important;
+}
+
+pre code,
+pre[class*="language-"] code {
+    color: #aaa;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Inline Code: Ghostly ── */
+:not(pre) > code {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+}
+
+/* ── Copy Button: Minimalist ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: transparent;
+    color: #666;
+    border: 1px solid #333;
+    border-radius: 6px;
+    backdrop-filter: blur(2px);
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    color: #fff;
+    border-color: #666;
+}

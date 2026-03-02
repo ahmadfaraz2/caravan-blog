@@ -1,0 +1,44 @@
+/* ── Retro Neon Purple ── */
+pre[class*="language-"],
+pre {
+    background: #262335 !important; 
+    padding: 1.25rem !important;
+    border-radius: 10px !important;
+    border: 2px solid #34294f;
+    box-shadow: 0 0 15px rgba(255, 122, 250, 0.1);
+    overflow-x: auto !important;
+}
+
+pre code,
+pre[class*="language-"] code {
+    color: #ff7edb;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-shadow: 0 0 2px #34294f, 0 0 5px rgba(255, 122, 250, 0.2);
+}
+
+/* ── Inline Code: Neon Pink ── */
+:not(pre) > code {
+    background: #2d2b55 !important;
+    color: #fede5d !important;
+    padding: 0.2rem 0.4rem;
+    border-radius: 4px;
+    box-shadow: 0 0 8px rgba(254, 222, 93, 0.2);
+}
+
+/* ── Copy Button: Vivid ── */
+div.code-toolbar > .toolbar .toolbar-item button {
+    background: #ff7edb;
+    color: #262335;
+    border: none;
+    font-weight: bold;
+    box-shadow: 0 2px 10px rgba(255, 126, 219, 0.3);
+}
+
+div.code-toolbar > .toolbar .toolbar-item button:hover {
+    background: #fede5d;
+    transform: scale(1.05);
+}
+
+/* Custom Scrollbar for Synthwave */
+pre::-webkit-scrollbar-thumb { background: #34294f; }
