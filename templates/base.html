@@ -5,14 +5,13 @@
     <meta charset="UTF-8">
     <title>{% block title %}My Blog{% endblock %}</title>
 
-    <!-- 1️⃣ Tailwind – your existing CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 1️⃣ Tailwind – your existing CDN + typography plugin for `prose` headings -->
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
 
     <!-- 2️⃣ Prism CSS – dark “tomorrow” theme (must be AFTER Tailwind) -->
     <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css"
-        integrity="sha512-2bZK6Gk0g8gGzG2KpZlVQ7fR6G9sGgWcJxW7V5J6bXnY9z+Q6w2e8U6cT4BfZKzR1Xh6gK8V1f4N6bYb6Vg=="
         crossorigin="anonymous"
         referrerpolicy="no-referrer"
     />
@@ -20,7 +19,6 @@
     <!-- 3️⃣ Prism core + language packs you need (Python in this demo) -->
     <script
         src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"
-        integrity="sha512-9cKZpXbZ1t8K5eX2b1ZkV4xV0RjK6N0A7c2G9p6tW5Y8Z+LkWQ6V9f5e3tU8vR5n6Z6e5G4ZK2e6x1n1g=="
         crossorigin="anonymous"
         referrerpolicy="no-referrer"
     ></script>
@@ -30,7 +28,19 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-bash.min.js"></script>
 
-    <!-- 4️⃣ Tiny CSS that forces a dark background/padding for <pre> (Tailwind's `prose` clears it) -->
+    <!-- 5️⃣ Prism plugins: toolbar (required by copy-to-clipboard) + copy-to-clipboard -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.css"
+        crossorigin="anonymous"
+        referrerpolicy="no-referrer"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/toolbar/prism-toolbar.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/copy-to-clipboard/prism-copy-to-clipboard.min.js"
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+    <!-- 6️⃣ Tiny CSS that forces a dark background/padding for <pre> (Tailwind's `prose` clears it) -->
     <style>
         /* Dark background for code blocks */
         pre[class*="language-"],
@@ -44,15 +54,16 @@
         /* Default light text color so code is visible on dark background */
         pre code,
         pre[class*="language-"] code {
-            color: #ccc !important;
+            color: #ccc;
             background: transparent !important;
             text-shadow: none !important;
             font-size: 0.9rem;
         }
 
-        /* Let Prism token colors override the default light color */
-        pre code .token {
-            color: unset;
+        /* Let Prism token colors win over the default light color */
+        pre code .token,
+        pre[class*="language-"] code .token {
+            color: revert !important;
         }
 
         /* Prevent Tailwind prose from overriding Prism styles */
@@ -61,7 +72,7 @@
             background: #2d2d2d !important;
         }
         .prose pre code {
-            color: #ccc !important;
+            color: #ccc;
             background: transparent !important;
         }
         .prose code::before,
@@ -81,6 +92,44 @@
         code {
             font-family: ui-monospace, Menlo, Monaco, Consolas,
                          "Liberation Mono", "Courier New", monospace;
+        }
+
+        /* ── Copy-to-clipboard button styling ── */
+        div.code-toolbar {
+            position: relative;
+        }
+        div.code-toolbar > .toolbar {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        div.code-toolbar:hover > .toolbar,
+        div.code-toolbar:focus-within > .toolbar {
+            opacity: 1;
+        }
+        div.code-toolbar > .toolbar .toolbar-item button,
+        div.code-toolbar > .toolbar .toolbar-item span {
+            background: #3b3b3b;
+            color: #e2e8f0;
+            border: 1px solid #555;
+            border-radius: 0.375rem;
+            padding: 0.25rem 0.65rem;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-family: inherit;
+            line-height: 1.4;
+        }
+        div.code-toolbar > .toolbar .toolbar-item button:hover {
+            background: #525252;
+            color: #fff;
+        }
+        /* "Copied!" feedback state */
+        div.code-toolbar > .toolbar .toolbar-item span {
+            background: #16a34a;
+            border-color: #16a34a;
+            color: #fff;
         }
     </style>
 
