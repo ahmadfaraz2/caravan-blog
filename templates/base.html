@@ -59,7 +59,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <!-- 6️⃣ Tiny CSS that forces a dark background/padding for <pre> (Tailwind's `prose` clears it) -->
-    <style>
+    <!-- <style>
         /* ── Dark background for code blocks ── */
         pre[class*="language-"],
         pre {
@@ -144,7 +144,9 @@
             border-color: #16a34a;
             color: #fff;
         }
-    </style>
+    </style> -->
+
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
 
     {% block extra_head %}{% endblock %}
 </head>
